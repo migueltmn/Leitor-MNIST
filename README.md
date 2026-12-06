@@ -7,7 +7,7 @@ O trabalho consistiu de produzir uma biblioteca de funções para se trabalhar c
 matrizes e alocar os dados contido nos arquivos em matrizes, e então realizar\
 toda aplicação matemática do feedforward para obter o resultado esperado.
 
-! -> MODO DE USO <- !.................................................................//
+! -> MODO DE USO <- !================================================================//
 
 O compilador utilizado foi o GCC (Gnu C Compiler) o codigo foi compilado em C99.\
 Todo o projeto foi escrito e testado em um computador com ambiente linux, o comando\
