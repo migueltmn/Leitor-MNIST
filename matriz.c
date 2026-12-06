@@ -313,7 +313,6 @@ void prever()
     int acertos = 0;
     int total = 0;
     int falhas = 0;
-    int confusao[10][10] = {0};
     char caminho[256];
     int valor;
 
@@ -386,9 +385,6 @@ void prever()
         if(digito == valor)
             acertos ++;
 
-        if(indice >= 0)
-            confusao[valor - 1][indice]++;
-
         matriz_liberar(matriz_img); 
         matriz_liberar(matriz_z2); 
         matriz_liberar(matriz_z3);
@@ -408,40 +404,4 @@ void prever()
         printf("Acurácia: %.2f%%\n", (double)acertos/total * 100);
     else
         printf("Nenhuma imagem foi processada\n");
-
-    //.........................................................................................//
-    //parte que mexe com a matriz confusão.....................................................//
-    printf("\nMatriz de confusao (linha = digito real, coluna = digito previsto)\n");
-    printf("     ");
-    for(int i = 0; i < 10; i++)
-        printf("%5d", i); //print os valores de acuracia
-    printf("  acuracia\n");
- 
-    int maior = 0, maior_real = 0, maior_prev = 0;
-    for(int d = 0; d < 10; d++)
-    {
-        int i = (d + 9) % 10;   // posição do dígito d na tabela (o 0 é a classe 10, posição 9)
-        int soma = 0;
- 
-        printf("%4d ", d); 
-        for(int p = 0; p < 10; p++)
-        {
-            int j = (p + 9) % 10;
-            printf("%5d", confusao[i][j]);
-            soma += confusao[i][j];
- 
-            if(i != j && confusao[i][j] > maior)
-            {
-                maior = confusao[i][j];
-                maior_real = d;
-                maior_prev = p;
-            }
-        }
-        if(soma > 0)
-            printf(" %6.2f%%", 100.0*confusao[i][i]/soma);
-        printf("\n");
-    }
- 
-    if(maior > 0)
-        printf("\nErro mais comum: o digito %d foi previsto como %d (%d vezes)\n", maior_real, maior_prev, maior);
 }
