@@ -1,5 +1,6 @@
 #ifndef MATRIX_H
 #define MATRIX_H
+#include <stdio.h>
 
 typedef struct{
     int linha;
@@ -16,12 +17,13 @@ Matriz **matriz_peso(FILE *file);
 void matriz_soma(Matriz *matriz_a, const Matriz *matriz_b);
 void matriz_norma(Matriz *matriz);
 void sigmoid(Matriz *matriz);
+int argmax(const Matriz *m);
 
 // -> Info e operação 
 void matriz_liberar(Matriz *matriz);
 void matriz_display(Matriz *matriz);
 void imagem(FILE *img);
-int matriz_argmax(const Matriz *m);
-void pula(FILE *file);
+int pula(FILE *file);
+void prever();
 
 #endif
