@@ -83,5 +83,4 @@ sigmoid
 
 -> Adicionada a função prever\
 -> adicionado argv[] como parametro do main para que se escolha a imagem que quiser\
--> adicionado a opção --avaliar para obter a acurácia\
--> adicionada a matriz de confusão
+-> adicionado a opção --avaliar para obter a acurácia
