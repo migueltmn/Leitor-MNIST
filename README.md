@@ -1,4 +1,4 @@
-//================================= Leitor MNIST V4 ==================================//
+//-- Leitor MNIST V4 --//
 
 Projeto universitário para a matéria de Algoritmos.\
 O projeto é um leitor de digitos manuscritos da base MNIST, com todas as imagens sendo\
@@ -7,7 +7,7 @@ O trabalho consistiu de produzir uma biblioteca de funções para se trabalhar c
 matrizes e alocar os dados contido nos arquivos em matrizes, e então realizar\
 toda aplicação matemática do feedforward para obter o resultado esperado.
 
-! -> MODO DE USO <- !================================================================//
+//-- ! -> MODO DE USO <- ! --//
 
 O compilador utilizado foi o GCC (Gnu C Compiler) o codigo foi compilado em C99.\
 Todo o projeto foi escrito e testado em um computador com ambiente linux, o comando\
@@ -20,7 +20,7 @@ Para usar:
 ./programa dados/imagens/img_[numero da imagem, de 0000 à 4999].pgm\
 ./programa --avaliar
 
-//================================ Logs da versão 1 =================================//
+//-- Logs da versão 1 --//
 
 -> adicionado o tipo struct Matrix\
 -> adicionada a função imageinfo\
@@ -31,7 +31,7 @@ Para usar:
 
 Arquivos PGM já estavam sendo lidos e armazenados corretamente
 
-//================================ Logs da versão 2 =================================//
+/-- Logs da versão 2 --//
 
 -> Adicionada a função matrixprod\
 -> Adicionada a função norma\
@@ -39,7 +39,7 @@ Arquivos PGM já estavam sendo lidos e armazenados corretamente
 -> Adicionada a função argmax\
 -> dado "int max" adicionado a struct Matrix
 
-//================================ Logs da versão 3 =================================//
+//-- Logs da versão 3 --//
 
 -> Adicionada a função pula\
 -> Adicionada a função matrixpeso\
@@ -56,12 +56,12 @@ norma         -> matriz_norma\
 sigmoid não sofreu alteração
 
 -> dado "int max" removido da struct Matrix\
--> typedef Matrix foi alterado para typedef Matriz\
+-> typedef Matrix foi alterado para typedef Matriz
 
 A versão 3 já é utilizável e imprime o resultado correto, faltando apenas verificações\
 de segurança em relação a memória e algumas funções;
 
-//================================ Logs da versão 4 =================================//
+//-- Logs da versão 4 --//
 
 -> matriz_argmax foi alterado para apenas argmax\
 -> Correções em matriz_soma\
