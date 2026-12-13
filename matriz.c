@@ -5,7 +5,7 @@
 
 //========================================================================================//
 
-void imagem(FILE *img)
+void imagem(FILE *img) 
 {
     if(img == NULL)
         return;
@@ -35,11 +35,10 @@ Matriz *matriz_criar(FILE *img)
     rewind(img);
     Matriz *matriz = malloc(sizeof(Matriz));
     char tipo[3]; int max;
-
     //Verifica se tudo foi lido corretamente..............................................// 
     if(matriz == NULL)
         return NULL;
-
+ 
     if(fscanf(img, "%2s", tipo) != 1 || tipo[0] != 'P' || tipo[1] != '5' ||
     fscanf(img, "%d %d %d", &matriz->coluna, &matriz->linha, &max) != 3 || matriz->linha <= 0 ||
     matriz->coluna <= 0 || max != 255)
@@ -63,7 +62,7 @@ Matriz *matriz_criar(FILE *img)
     //Preenche a matriz..................................................................//
     for(size_t i = 0; i < tamanho; i++)
     {
-        unsigned char pixel;
+        unsigned char pixel; 
         if(fread(&pixel, sizeof(pixel), 1, img)!=1)
         {
             fprintf(stderr, "Imagem incompleta [matriz_criar]\n");
@@ -71,7 +70,7 @@ Matriz *matriz_criar(FILE *img)
             free(matriz);
             return NULL;
         }
-        matriz->dados[i] = pixel;
+        matriz->dados[i] = pixel; 
     }
 
     return matriz;
@@ -96,7 +95,7 @@ Matriz **matriz_peso(FILE *file)
     if(fscanf(file, "%d", &camadas) != 1 || camadas != 2) 
         goto erro;
 
-    if(pula(file)) goto erro; 
+    pula(file); 
     pula(file);  // (1)             
     // pula a linha do 2    | pula o comentário
  
@@ -124,7 +123,7 @@ Matriz **matriz_peso(FILE *file)
         }
     } 
  
-    if(pula(file)) goto erro; 
+    pula(file); 
     pula(file); //(2), mesma lógica e intenção do (1)
 
     if(fscanf(file, "%d %d", &w2->linha, &w2->coluna) != 2 || w2->linha <= 0 || w2->coluna != w1->linha)
@@ -151,7 +150,7 @@ Matriz **matriz_peso(FILE *file)
         }
     } 
  
-    if(pula(file)) goto erro;
+    pula(file);
  
     matrizes[0] = w1; matrizes[1] = b1; matrizes[2] = w2; matrizes[3] = b2; //coloca tudo no array
     return matrizes;
@@ -295,16 +294,12 @@ int argmax(const Matriz *m){
 }
 //========================================================================================//
 
-int pula(FILE *file)
+void pula(FILE *file)
 {
-    int c, sobrou = 0;
-    while((c = fgetc(file)) != '\n' && c != EOF)
-    {
-        if(c != ' ' && c != '\t' && c != '\r')
-            sobrou = 1;
-    }
-    return sobrou;
-}
+    int c;
+    while((c = fgetc(file)) != '\n' && c != EOF);
+} //removi uma implementação feita por IA pq não é realmente útil ou necessário
+  //isso é só uma função de pulo, não é necessário todo aquele cuidado sem sentido
 
 //========================================================================================//
 
@@ -312,7 +307,6 @@ void prever()
 {
     int acertos = 0;
     int total = 0;
-    int falhas = 0;
     char caminho[256];
     int valor;
 
@@ -351,7 +345,6 @@ void prever()
         if(img == NULL)
         {
             printf("Erro ao abrir a imagem\n"); 
-            falhas++;
             continue;
         }
 
@@ -362,7 +355,6 @@ void prever()
         {
             printf("Imagem invalida: %s\n", caminho);
             matriz_liberar(matriz_img);
-            falhas++;
             continue;
         }
 
@@ -396,9 +388,6 @@ void prever()
     free(pesos);
     fclose(peso); 
     fclose(lista);
-
-    if(falhas > 0)
-        printf("%d imagem(ns) com erro ficaram de fora da conta\n", falhas);
 
     if(total > 0)
         printf("Acurácia: %.2f%%\n", (double)acertos/total * 100);

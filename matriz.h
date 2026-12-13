@@ -23,7 +23,7 @@ int argmax(const Matriz *m);
 void matriz_liberar(Matriz *matriz);
 void matriz_display(Matriz *matriz);
 void imagem(FILE *img);
-int pula(FILE *file);
+void pula(FILE *file);
 void prever();
 
 #endif
