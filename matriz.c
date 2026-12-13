@@ -11,7 +11,7 @@ void imagem(FILE *img)
         return;
 
     rewind(img);
-    char tipo[3];
+    char tipo[3]; 
     int largura, altura, max;
 
     if(fscanf(img, "%2s", tipo)!= 1 || fscanf(img, "%d %d %d", &largura, &altura, &max) != 3)
@@ -26,7 +26,6 @@ void imagem(FILE *img)
     rewind(img);
 }
 //========================================================================================//
-
 Matriz *matriz_criar(FILE *img)
 {
     if(img == NULL)
@@ -84,24 +83,23 @@ Matriz **matriz_peso(FILE *file)
     rewind(file); 
     
     Matriz **matrizes = calloc(4, sizeof(Matriz*)); 
-    Matriz *w1 = calloc(1, sizeof(Matriz)); Matriz *b1 = calloc(1, sizeof(Matriz));
-    Matriz *w2 = calloc(1, sizeof(Matriz)); Matriz *b2 = calloc(1, sizeof(Matriz));
+    Matriz *w1 = malloc(sizeof(Matriz)); Matriz *b1 = malloc(sizeof(Matriz));
+    Matriz *w2 = malloc(sizeof(Matriz)); Matriz *b2 = malloc(sizeof(Matriz));
     int camadas = 0;
  
     if(matrizes == NULL || w1 == NULL || b1 == NULL || w2 == NULL || b2 == NULL)
-        goto erro; //vai para um erro genérico na linha que pode ser usado em multiplos casos
+        goto erro; //vai para um erro genérico na linha 157 que pode ser usado em multiplos casos
  
     pula(file); 
     if(fscanf(file, "%d", &camadas) != 1 || camadas != 2) 
         goto erro;
 
     pula(file); 
-    pula(file);  // (1)             
-    // pula a linha do 2    | pula o comentário
+    pula(file); 
  
     if(fscanf(file, "%d %d", &w1->linha, &w1->coluna) != 2 || w1->linha <= 0 || w1->coluna <= 0)
         goto erro;
-    b1->linha = w1->linha; b1->coluna = 1; //deixa b do formato certo para a soma
+    b1->linha = w1->linha; b1->coluna = 1; //define linha e coluna de b
     
     w1->dados = malloc((size_t)w1->linha*w1->coluna*sizeof(double));
     b1->dados = malloc((size_t)b1->linha*b1->coluna*sizeof(double));
@@ -175,12 +173,12 @@ Matriz *matriz_prod(const Matriz *matriz_a, const Matriz *matriz_b)
     if(matriz_c == NULL)
         return NULL;
 
-    matriz_c->linha = matriz_a->linha; 
-    matriz_c->coluna = matriz_b->coluna; 
+    matriz_c->linha = matriz_a->linha;    //define a linha de C igual a linha de A
+    matriz_c->coluna = matriz_b->coluna;  //define a coluna de C igual a coluna de B
 
     size_t quantidade = (size_t)matriz_c->linha*matriz_c->coluna;
-    matriz_c->dados = malloc(quantidade*sizeof(*matriz_c->dados));
-    if(matriz_c->dados == NULL)
+    matriz_c->dados = malloc(quantidade*sizeof(*matriz_c->dados)); // Cria o bloco de memoria pros
+    if(matriz_c->dados == NULL)                                    // dados de C
     {
         free(matriz_c);
         return NULL;
@@ -240,7 +238,7 @@ void matriz_display(Matriz* matriz)
     {
         for(int j = 0; j < matriz->coluna; j++)
         {
-            printf("%.4f ", matriz->dados[i*matriz->coluna + j]);
+            printf("%.5f ", matriz->dados[i*matriz->coluna + j]);
         }
         printf("\n");
     }
@@ -390,7 +388,7 @@ void prever()
     fclose(lista);
 
     if(total > 0)
-        printf("Acurácia: %.2f%%\n", (double)acertos/total * 100);
+        printf("Acurácia: %.1f%%\n", (double)acertos/total * 100);
     else
         printf("Nenhuma imagem foi processada\n");
 }
