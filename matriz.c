@@ -14,11 +14,8 @@ void imagem(FILE *img)
     char tipo[3]; 
     int largura, altura, max;
 
-    if(fscanf(img, "%2s", tipo)!= 1 || fscanf(img, "%d %d %d", &largura, &altura, &max) != 3)
-    {
-        fprintf(stderr, "Erro ao ler cabecalho [imagem]\n");
-        return;
-    }
+    fscanf(img, "%2s", tipo);
+    fscanf(img, "%d %d %d", &largura, &altura, &max);
 
     printf("Tipo: %s\n", tipo);
     printf("Dimensoes: %d %d\n", largura, altura);
@@ -38,9 +35,10 @@ Matriz *matriz_criar(FILE *img)
     if(matriz == NULL)
         return NULL;
  
-    if(fscanf(img, "%2s", tipo) != 1 || tipo[0] != 'P' || tipo[1] != '5' ||
-    fscanf(img, "%d %d %d", &matriz->coluna, &matriz->linha, &max) != 3 || matriz->linha <= 0 ||
-    matriz->coluna <= 0 || max != 255)
+    fscanf(img, "%2s", tipo); 
+    fscanf(img, "%d %d %d", &matriz->coluna, &matriz->linha, &max);
+
+    if(tipo[0] != 'P' || tipo[1] != '5' || matriz->linha <= 0 || matriz->coluna <= 0)
     {
         fprintf(stderr, "Cabecalho PGM invalido [matriz_criar]\n");
         free(matriz);
@@ -48,8 +46,8 @@ Matriz *matriz_criar(FILE *img)
     }
     fgetc(img); // consome o \n antes dos dados para evitar problemas
 
-    size_t tamanho = (size_t)matriz->linha*matriz->coluna; 
-    matriz->dados = malloc(tamanho*sizeof(*matriz->dados));
+    size_t quantidade = (size_t)matriz->linha*matriz->coluna; 
+    matriz->dados = malloc(quantidade*sizeof(double));
 
     if(matriz->dados == NULL)
     {
@@ -59,14 +57,13 @@ Matriz *matriz_criar(FILE *img)
     }
     
     //Preenche a matriz..................................................................//
-    for(size_t i = 0; i < tamanho; i++)
+    for(size_t i = 0; i < quantidade; i++)
     {
         unsigned char pixel; 
         if(fread(&pixel, sizeof(pixel), 1, img)!=1)
         {
             fprintf(stderr, "Imagem incompleta [matriz_criar]\n");
-            free(matriz->dados);
-            free(matriz);
+            matriz_liberar(matriz);
             return NULL;
         }
         matriz->dados[i] = pixel; 
@@ -91,14 +88,12 @@ Matriz **matriz_peso(FILE *file)
         goto erro; //vai para um erro genérico na linha 157 que pode ser usado em multiplos casos
  
     pula(file); 
-    if(fscanf(file, "%d", &camadas) != 1 || camadas != 2) 
-        goto erro;
+    fscanf(file, "%d", &camadas);
 
     pula(file); 
     pula(file); 
  
-    if(fscanf(file, "%d %d", &w1->linha, &w1->coluna) != 2 || w1->linha <= 0 || w1->coluna <= 0)
-        goto erro;
+    fscanf(file, "%d %d", &w1->linha, &w1->coluna);
     b1->linha = w1->linha; b1->coluna = 1; //define linha e coluna de b
     
     w1->dados = malloc((size_t)w1->linha*w1->coluna*sizeof(double));
@@ -109,23 +104,20 @@ Matriz **matriz_peso(FILE *file)
  
     for(int i = 0; i < w1->linha; i++){
         for(int j = 0; j < w1->coluna; j++){
-            if(fscanf(file, "%lf", &w1->dados[i*w1->coluna + j]) != 1)
-                goto erro;
+            fscanf(file, "%lf", &w1->dados[i*w1->coluna + j]);
         }
     } 
  
     for(int i = 0; i < b1->linha; i++){
         for(int j = 0; j < b1->coluna; j++){
-            if(fscanf(file, "%lf", &b1->dados[i*b1->coluna + j]) != 1)
-                goto erro;
+            fscanf(file, "%lf", &b1->dados[i*b1->coluna + j]);
         }
     } 
  
     pula(file); 
-    pula(file); //(2), mesma lógica e intenção do (1)
+    pula(file); 
 
-    if(fscanf(file, "%d %d", &w2->linha, &w2->coluna) != 2 || w2->linha <= 0 || w2->coluna != w1->linha)
-        goto erro;
+    fscanf(file, "%d %d", &w2->linha, &w2->coluna);
     b2->linha = w2->linha; b2->coluna = 1;
  
     w2->dados = malloc((size_t)w2->linha*w2->coluna*sizeof(double));
@@ -136,21 +128,18 @@ Matriz **matriz_peso(FILE *file)
  
     for(int i = 0; i < w2->linha; i++){
         for(int j = 0; j < w2->coluna; j++){
-            if(fscanf(file, "%lf", &w2->dados[i*w2->coluna + j]) != 1)
-                goto erro;
+            fscanf(file, "%lf", &w2->dados[i*w2->coluna + j]);
         }
     } 
  
     for(int i = 0; i < b2->linha; i++){
         for(int j = 0; j < b2->coluna; j++){
-            if(fscanf(file, "%lf", &b2->dados[i*b2->coluna + j]) != 1)
-                goto erro;
+            fscanf(file, "%lf", &b2->dados[i*b2->coluna + j]);
         }
     } 
  
-    pula(file);
- 
-    matrizes[0] = w1; matrizes[1] = b1; matrizes[2] = w2; matrizes[3] = b2; //coloca tudo no array
+    rewind(file);
+    matrizes[0] = w1; matrizes[1] = b1; matrizes[2] = w2; matrizes[3] = b2; //coloca tudo no vetor
     return matrizes;
  
     erro:
@@ -201,7 +190,7 @@ Matriz *matriz_prod(const Matriz *matriz_a, const Matriz *matriz_b)
 //========================================================================================//
 
 //Made by joana vulgo dr.maranhense
-void matriz_soma(Matriz *matriz_a, const Matriz *matriz_b){
+void matriz_soma(Matriz *matriz_a, const Matriz *matriz_b){ //Essa função guarda o resultado da soma dentro da matriz_a
      if(matriz_a == NULL || matriz_b == NULL ||
         matriz_a->linha != matriz_b->linha || matriz_a->coluna != matriz_b->coluna)
     {
@@ -261,14 +250,13 @@ void sigmoid(Matriz *matriz){
         return;
 
     //float e = e <-- 200 qi
-
-    double e = 2.718281828;
+    //double e = 2.718281828;
 
     for(int i = 0; i < matriz->linha; i++){
         for(int j=0; j < matriz->coluna; j++){//                 
-            matriz->dados[i*matriz->coluna+j] = (1.0/(1.0 + (pow(e, -(matriz->dados[i*matriz->coluna+j]))))); 
+            matriz->dados[i*matriz->coluna+j] = (1.0/(1.0 + exp(-(matriz->dados[i*matriz->coluna+j])))); 
         }                                              //não usamos exp pq Euler nos odeia
-    }
+    }                                                  //Agora funcionou, obrigado Elisa
 }
 //========================================================================================//
 
@@ -304,7 +292,6 @@ void pula(FILE *file)
 void prever()
 {
     int acertos = 0;
-    int total = 0;
     char caminho[256];
     int valor;
 
@@ -356,8 +343,6 @@ void prever()
             continue;
         }
 
-        total++;
-
         matriz_norma(matriz_img);
         matriz_img->linha = pesos[0]->coluna; matriz_img->coluna = 1; 
 
@@ -388,7 +373,7 @@ void prever()
     fclose(lista);
 
     if(total > 0)
-        printf("Acurácia: %.1f%%\n", (double)acertos/total * 100);
+        printf("Acurácia: %.1f%%\n", (double)acertos/5000 * 100);
     else
         printf("Nenhuma imagem foi processada\n");
 }

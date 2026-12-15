@@ -32,14 +32,14 @@ int main(int argc, const char *argv[])
 
         matriz_norma(matriz_img); //normaliza a matriz do pgm
         matriz_img->linha = pesos[0]->coluna; matriz_img->coluna = 1; // ajeita o formato da matriz_img para ficar
-                                                                    // adequado aos calculos
+                                                                      // adequado aos calculos
 
-        Matriz *matriz_z2 = matriz_prod(pesos[0], matriz_img); // W² x a¹
-        matriz_soma(matriz_z2, pesos[1]);                      // z² = (W² x a¹) + b²
+        Matriz *matriz_z2 = matriz_prod(pesos[0], matriz_img); // z2 = W1 x a¹ (a é a matriz da imagem binária)
+        matriz_soma(matriz_z2, pesos[1]);                      // z2 + b1
         sigmoid(matriz_z2);                                    // a² = g(z²)
 
-        Matriz *matriz_z3 = matriz_prod(pesos[2], matriz_z2); // W² x a²
-        matriz_soma(matriz_z3, pesos[3]);                     // z = (W³ x a²) + b³
+        Matriz *matriz_z3 = matriz_prod(pesos[2], matriz_z2); // W2 x a²
+        matriz_soma(matriz_z3, pesos[3]);                     // z2 = (W2 x a²) + b2
         sigmoid(matriz_z3);                                   // a³ = g(z³)
 
         int indice = argmax(matriz_z3);
