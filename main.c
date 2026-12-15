@@ -19,7 +19,7 @@ int main(int argc, const char *argv[])
 
         if(img == NULL || peso == NULL) //medida de segurança caso imagens não abram
         {
-            printf("Erro ao abrir a imagen\n"); 
+            printf("Erro ao abrir a imagem\n"); 
             if(img != NULL) 
                 fclose(img); 
             if(peso != NULL) 
