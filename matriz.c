@@ -292,6 +292,7 @@ void pula(FILE *file)
 void prever()
 {
     int acertos = 0;
+    int total = 0;
     char caminho[256];
     int valor;
 
@@ -342,6 +343,7 @@ void prever()
             matriz_liberar(matriz_img);
             continue;
         }
+        total++;
 
         matriz_norma(matriz_img);
         matriz_img->linha = pesos[0]->coluna; matriz_img->coluna = 1; 
@@ -372,5 +374,8 @@ void prever()
     fclose(peso); 
     fclose(lista);
 
-    printf("Acurácia: %.1f%%\n", (double)acertos/5000 * 100);
+    if(total > 0)
+        printf("Acurácia: %.1f%%\n", (double)acertos/total* 100);
+    else
+        printf("Erro ao ler as imagens [prever]");
 }
