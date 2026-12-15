@@ -372,8 +372,5 @@ void prever()
     fclose(peso); 
     fclose(lista);
 
-    if(total > 0)
-        printf("Acurácia: %.1f%%\n", (double)acertos/5000 * 100);
-    else
-        printf("Nenhuma imagem foi processada\n");
+    printf("Acurácia: %.1f%%\n", (double)acertos/5000 * 100);
 }
